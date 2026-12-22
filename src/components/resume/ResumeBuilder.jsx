@@ -10,16 +10,73 @@ import {
 
 const ResumeBuilder = () => {
     const [resumeData, setResumeData] = useLocalStorage('careerboost-resume-v2', {
-        fullName: '',
-        email: '',
-        phone: '',
-        location: '',
-        summary: '',
-        skills: '',
-        experience: [{ company: '', position: '', duration: '', description: '' }],
-        education: [{ school: '', degree: '', year: '' }],
-        projects: [{ name: '', description: '', link: '' }],
-        certifications: [{ name: '', issuer: '', year: '' }]
+        fullName: 'Mayur Gavali',
+        email: 'mayurgavali0512@gmail.com',
+        phone: '9370369090',
+        location: 'Pune',
+        summary: 'Full Stack Developer with 3+ years of experience building ERP platforms and e-commerce systems from backend data layer through to customer-facing interface. Experienced in architecting complete data flows — ERP business logic, REST API sync pipelines, and React.js frontends — with working knowledge of cloud deployment, database optimization, and multi-platform API integration. Comfortable taking full ownership of a feature vertical: from MySQL schema design and Node.js API development through React.js UI delivery and AWS production deployment.',
+        skills: 'Node.js, Express.js, React.js, JavaScript (ES6+), PHP (MVC), HTML5, CSS3, ERP Systems, E-commerce Platforms, Inventory Management, Stock Systems, Product Catalog Sync, Excel Import, REST API Design, Microservices, JWT, OAuth 2.0, Shopify API, WooCommerce API, OpenCart API, Razorpay, Google Maps API, MySQL, MongoDB, AWS RDS, Schema Design, Indexing, Query Optimization, AWS EC2, S3, RDS, Nginx, PM2, Git, GitHub, Postman, Hostinger, TailwindCSS, Bootstrap',
+        experience: [
+            {
+                company: 'Omunim Software',
+                position: 'Full Stack Developer',
+                duration: 'Jan 2026 – Present',
+                description: '- Delivered full stack development of OmunimMatrix — a Jewelry ERP system — taking ownership of backend API design, MySQL data modeling, frontend architecture, and ERP-to-e-commerce integration layer\n- Engineered ERP-to-E-commerce data sync pipeline that propagates stock levels, product catalog updates, and pricing changes from the ERP backend to the e-commerce storefront via REST API — ensuring zero data duplication and real-time consistency\n- Built and owned the Stock Panel module end-to-end, covering multi-variant jewelry product management (metal type, weight, purity, design), inventory lifecycle tracking, and stock status workflows\n- Developed e-commerce frontend independently from scratch, consuming ERP APIs to display live product catalog, inventory availability, and pricing — aligning every storefront view with real-time ERP state\n- Implemented Excel import pipeline for bulk data onboarding, enabling clients to upload large product and business datasets with structured validation, error feedback, and optimized batch MySQL writes\n- Delivered JWT authentication with RBAC across all ERP and e-commerce APIs, supporting multi-role access patterns for admin, manager, and vendor users'
+            },
+            {
+                company: 'Deinertech Solution Pvt. Ltd.',
+                position: 'Software Engineer',
+                duration: 'Aug 2025 – Oct 2025',
+                description: '- Developed full stack features spanning Node.js REST API backend and React.js frontend, supporting multiple client-facing business modules\n- Architected microservice-based backend enabling modular feature deployment, independent service scaling, and decoupled system design\n- Integrated payment gateway and Google Maps API with complete request validation, error handling, and production-tested edge case management\n- Improved system performance by 40% backend and 20% frontend through query optimization, code refactoring, and React component load optimization'
+            },
+            {
+                company: 'Textronics Design Systems Pvt. Ltd.',
+                position: 'Junior Software Developer',
+                duration: 'May 2023 – Jul 2025',
+                description: '- Delivered full stack Virtual Try-On platform — TensorFlow image pipeline backend, Node.js API layer, and React.js frontend — deployed on AWS serving active e-commerce users\n- Built cross-platform e-commerce integration layer connecting Shopify, WooCommerce, and OpenCart through a unified Node.js API — enabling consistent product sync and order management across all three platforms\n- Reduced frontend load time by 20% through React component optimization, lazy loading, code splitting, and static asset compression\n- Achieved 50% MySQL query performance improvement through schema redesign, indexing strategy, and query plan optimization for high-volume product data\n- Automated vendor data workflows replacing manual spreadsheet processes with an Excel import/export pipeline integrated into the full stack application'
+            }
+        ],
+        projects: [
+            {
+                name: 'OmunimMatrix – Jewelry ERP & E-commerce',
+                description: 'End-to-end full stack delivery of a Jewelry ERP platform with modular backend, REST API sync to e-commerce, React.js customer storefront, Excel bulk import, and JWT-secured multi-role authentication.',
+                link: ''
+            },
+            {
+                name: 'Virtual Try-On E-commerce Platform',
+                description: 'Full stack AR try-on platform integrating TensorFlow image processing, unified multi-platform e-commerce API layer, and React.js product catalog interface.',
+                link: ''
+            },
+            {
+                name: 'Design Archive – 3D Catalog System',
+                description: 'MERN stack product catalog with 3D texture mapping, fast search capabilities, design catalog management, and Node.js + MongoDB backend API layer.',
+                link: ''
+            },
+            {
+                name: 'Tailor-i Vendor Dashboard',
+                description: 'Full stack vendor management portal with automated data migration, Excel-based import/export pipelines, image compression, and optimized batch data processing.',
+                link: ''
+            }
+        ],
+        education: [
+            {
+                school: 'Savitribai Phule Pune University',
+                degree: 'Master of Computer Science (MCS)',
+                year: '2022 – 2024'
+            }
+        ],
+        certifications: [
+            {
+                name: 'IIT Bombay – Project Training: Java and Web Technologies',
+                issuer: 'IIT Bombay',
+                year: '2022'
+            },
+            {
+                name: 'Software Development Internship – Test Yantra Solutions',
+                issuer: 'Test Yantra Software Solutions Pvt. Ltd.',
+                year: '2023'
+            }
+        ]
     });
 
     const [templateId, setTemplateId] = useState('experienced');
@@ -32,7 +89,19 @@ const ResumeBuilder = () => {
         { id: 'experienced', name: 'Experienced' },
         { id: 'software-engineer', name: 'Software Engineer' },
         { id: 'backend-node', name: 'Backend / Node.js' },
-        { id: 'manager-lead', name: 'Manager / Lead' }
+        { id: 'manager-lead', name: 'Manager / Lead' },
+        { id: 'main-character', name: 'The Main Character (Bold & Confident)' },
+        { id: 'blueprint', name: 'The Blueprint (Structured & Technical)' },
+        { id: 'modern-muse', name: 'Modern Muse (Minimalist & Elegant)' },
+        { id: 'tech-stack-pro', name: 'Tech Stack Pro (Mono & Dev-Core)' },
+        { id: 'career-glow-up', name: 'Career Glow-Up (Vibrant Gradient)' },
+        { id: 'digital-nomad', name: 'Digital Nomad (Compact & Modern)' },
+        { id: 'the-hustle', name: 'The Hustle (Impact Results)' },
+        { id: 'minimalist-king', name: 'Minimalist King (Whitespace & Law)' },
+        { id: 'the-alpha', name: 'The Alpha (Black & Gold Leadership)' },
+        { id: 'aesthetic-af', name: 'Aesthetic AF (Lavender & Soft Gray)' },
+        { id: 'grid-master', name: 'Grid Master (Bento Box Layout)' },
+        { id: 'high-impact-lead', name: 'High-Impact Lead (Metric-Driven)' }
     ];
 
     useEffect(() => {
@@ -53,26 +122,101 @@ const ResumeBuilder = () => {
         setIsOptimizing(false);
     };
 
+    const handleLoadDemoData = () => {
+        setResumeData({
+            fullName: 'Mayur Gavali',
+            email: 'mayurgavali0512@gmail.com',
+            phone: '9370369090',
+            location: 'Pune',
+            summary: 'Full Stack Developer with 3+ years of experience building ERP platforms and e-commerce systems from backend data layer through to customer-facing interface. Experienced in architecting complete data flows — ERP business logic, REST API sync pipelines, and React.js frontends — with working knowledge of cloud deployment, database optimization, and multi-platform API integration. Comfortable taking full ownership of a feature vertical: from MySQL schema design and Node.js API development through React.js UI delivery and AWS production deployment.',
+            skills: 'Node.js, Express.js, React.js, JavaScript (ES6+), PHP (MVC), HTML5, CSS3, ERP Systems, E-commerce Platforms, Inventory Management, Stock Systems, Product Catalog Sync, Excel Import, REST API Design, Microservices, JWT, OAuth 2.0, Shopify API, WooCommerce API, OpenCart API, Razorpay, Google Maps API, MySQL, MongoDB, AWS RDS, Schema Design, Indexing, Query Optimization, AWS EC2, S3, RDS, Nginx, PM2, Git, GitHub, Postman, Hostinger, TailwindCSS, Bootstrap',
+            experience: [
+                {
+                    company: 'Omunim Software',
+                    position: 'Full Stack Developer',
+                    duration: 'Jan 2026 – Present',
+                    description: '- Delivered full stack development of OmunimMatrix — a Jewelry ERP system — taking ownership of backend API design, MySQL data modeling, frontend architecture, and ERP-to-e-commerce integration layer\n- Engineered ERP-to-E-commerce data sync pipeline that propagates stock levels, product catalog updates, and pricing changes from the ERP backend to the e-commerce storefront via REST API — ensuring zero data duplication and real-time consistency\n- Built and owned the Stock Panel module end-to-end, covering multi-variant jewelry product management (metal type, weight, purity, design), inventory lifecycle tracking, and stock status workflows\n- Developed e-commerce frontend independently from scratch, consuming ERP APIs to display live product catalog, inventory availability, and pricing — aligning every storefront view with real-time ERP state\n- Implemented Excel import pipeline for bulk data onboarding, enabling clients to upload large product and business datasets with structured validation, error feedback, and optimized batch MySQL writes\n- Delivered JWT authentication with RBAC across all ERP and e-commerce APIs, supporting multi-role access patterns for admin, manager, and vendor users'
+                },
+                {
+                    company: 'Deinertech Solution Pvt. Ltd.',
+                    position: 'Software Engineer',
+                    duration: 'Aug 2025 – Oct 2025',
+                    description: '- Developed full stack features spanning Node.js REST API backend and React.js frontend, supporting multiple client-facing business modules\n- Architected microservice-based backend enabling modular feature deployment, independent service scaling, and decoupled system design\n- Integrated payment gateway and Google Maps API with complete request validation, error handling, and production-tested edge case management\n- Improved system performance by 40% backend and 20% frontend through query optimization, code refactoring, and React component load optimization'
+                },
+                {
+                    company: 'Textronics Design Systems Pvt. Ltd.',
+                    position: 'Junior Software Developer',
+                    duration: 'May 2023 – Jul 2025',
+                    description: '- Delivered full stack Virtual Try-On platform — TensorFlow image pipeline backend, Node.js API layer, and React.js frontend — deployed on AWS serving active e-commerce users\n- Built cross-platform e-commerce integration layer connecting Shopify, WooCommerce, and OpenCart through a unified Node.js API — enabling consistent product sync and order management across all three platforms\n- Reduced frontend load time by 20% through React component optimization, lazy loading, code splitting, and static asset compression\n- Achieved 50% MySQL query performance improvement through schema redesign, indexing strategy, and query plan optimization for high-volume product data\n- Automated vendor data workflows replacing manual spreadsheet processes with an Excel import/export pipeline integrated into the full stack application'
+                }
+            ],
+            projects: [
+                {
+                    name: 'OmunimMatrix – Jewelry ERP & E-commerce',
+                    description: 'End-to-end full stack delivery of a Jewelry ERP platform with modular backend, REST API sync to e-commerce, React.js customer storefront, Excel bulk import, and JWT-secured multi-role authentication.',
+                    link: ''
+                },
+                {
+                    name: 'Virtual Try-On E-commerce Platform',
+                    description: 'Full stack AR try-on platform integrating TensorFlow image processing, unified multi-platform e-commerce API layer, and React.js product catalog interface.',
+                    link: ''
+                },
+                {
+                    name: 'Design Archive – 3D Catalog System',
+                    description: 'MERN stack product catalog with 3D texture mapping, fast search capabilities, design catalog management, and Node.js + MongoDB backend API layer.',
+                    link: ''
+                },
+                {
+                    name: 'Tailor-i Vendor Dashboard',
+                    description: 'Full stack vendor management portal with automated data migration, Excel-based import/export pipelines, image compression, and optimized batch data processing.',
+                    link: ''
+                }
+            ],
+            education: [
+                {
+                    school: 'Savitribai Phule Pune University',
+                    degree: 'Master of Computer Science (MCS)',
+                    year: '2022 – 2024'
+                }
+            ],
+            certifications: [
+                {
+                    name: 'IIT Bombay – Project Training: Java and Web Technologies',
+                    issuer: 'IIT Bombay',
+                    year: '2022'
+                },
+                {
+                    name: 'Software Development Internship – Test Yantra Solutions',
+                    issuer: 'Test Yantra Software Solutions Pvt. Ltd.',
+                    year: '2023'
+                }
+            ]
+        });
+    };
+
     const handleUpdate = (field, value) => {
         setResumeData(prev => ({ ...prev, [field]: value }));
     };
 
     const handleListUpdate = (key, index, field, value) => {
-        const list = [...resumeData[key]];
-        list[index][field] = value;
-        setResumeData(prev => ({ ...prev, [key]: list }));
+        const list = [...(resumeData[key] || [])];
+        if (list[index]) {
+            list[index][field] = value;
+            setResumeData(prev => ({ ...prev, [key]: list }));
+        }
     };
 
     const addListItem = (key, skeleton) => {
         setResumeData(prev => ({
             ...prev,
-            [key]: [...prev[key], skeleton]
+            [key]: [...(prev[key] || []), skeleton]
         }));
     };
 
     const removeListItem = (key, index) => {
-        if (!resumeData[key] || resumeData[key].length <= 1) return;
-        const list = [...resumeData[key]];
+        const currentList = resumeData[key] || [];
+        if (currentList.length <= 1) return;
+        const list = [...currentList];
         list.splice(index, 1);
         setResumeData(prev => ({ ...prev, [key]: list }));
     };
@@ -80,7 +224,7 @@ const ResumeBuilder = () => {
     return (
         <div className="bg-[#FFFFFF] min-h-screen">
             {/* Feature Header */}
-            <div className="bg-[#0F172A] border-b border-white/5 py-10 mb-8 sticky top-16 z-40">
+            <div className="bg-[#0F172A] border-b border-white/5 py-10 mb-8">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="flex flex-col lg:flex-row justify-between items-center space-y-6 lg:space-y-0 text-center lg:text-left">
                         <div>
@@ -113,6 +257,14 @@ const ResumeBuilder = () => {
                                     ))}
                                 </div>
                             </div>
+
+                            <button
+                                onClick={handleLoadDemoData}
+                                className="bg-white/5 text-white border border-white/20 px-6 py-2.5 rounded-xl font-bold text-xs hover:bg-white/10 transition-all flex items-center shadow-lg"
+                            >
+                                <Zap className="w-4 h-4 mr-2 text-[#F59E0B] fill-current" />
+                                Load Demo Resume
+                            </button>
 
                             <button
                                 onClick={handleOptimize}
@@ -177,13 +329,15 @@ const ResumeBuilder = () => {
                     </div>
 
                     {/* Preview Side */}
-                    <div className="hidden xl:block xl:col-span-7 sticky top-48">
-                        <div className="bg-[#0F172A] p-2 rounded-t-2xl border-x border-t border-white/10 flex items-center justify-center space-x-3">
+                    <div className="hidden xl:block xl:col-span-7 sticky top-48 w-full overflow-hidden">
+                        <div className="bg-[#0F172A] p-2 rounded-t-2xl border-x border-t border-white/10 flex items-center justify-center space-x-3 max-w-[210mm] mx-auto">
                             <FileText className="w-3 h-3 text-[#F59E0B]" />
                             <p className="text-[10px] text-white/50 uppercase tracking-[0.3em] font-black">ATS High-Fidelity Simulator</p>
                         </div>
-                        <div className="bg-[#FFFFFF] border-x border-b border-gray-100 shadow-2xl transform scale-[0.8] origin-top transition-all duration-500 hover:scale-[0.82]">
-                            <ResumePreview data={resumeData} templateId={templateId} />
+                        <div className="w-full overflow-hidden flex justify-center">
+                            <div className="bg-[#FFFFFF] border-x border-b border-gray-100 shadow-2xl transform scale-[0.8] origin-top transition-all duration-500 hover:scale-[0.82] w-[210mm] shrink-0">
+                                <ResumePreview data={resumeData} templateId={templateId} />
+                            </div>
                         </div>
                         <div className="mt-8 p-4 bg-[#FFFBEB] border border-[#F59E0B]/10 rounded-xl text-center">
                             <p className="text-[10px] text-[#0F172A] font-black uppercase tracking-widest opacity-60">

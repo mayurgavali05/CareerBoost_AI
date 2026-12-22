@@ -1,5 +1,5 @@
 import React from 'react';
-import { Plus, Trash2, User, Mail, Phone, MapPin, Briefcase, GraduationCap, Code, Award, Target } from 'lucide-react';
+import { Plus, Trash2, User, Mail, Phone, MapPin, Briefcase, GraduationCap, Code, Award, Target, BarChart } from 'lucide-react';
 
 const ResumeForm = ({ data, onChange, onListChange, addListItem, removeListItem }) => {
     const sectionTitle = (title, icon) => (
